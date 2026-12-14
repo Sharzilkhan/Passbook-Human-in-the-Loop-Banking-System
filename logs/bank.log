@@ -1,0 +1,17 @@
+2026-12-14 22:55:14,344 | INFO    | bank | Bank API started (approval threshold = 5000.00)
+2026-12-14 23:02:29,521 | INFO    | bank | AUDIT actor=user:2 event=account_created details={"email": "shazy.18702@gmail.com"}
+2026-12-14 23:02:29,858 | INFO    | bank | AUDIT actor=user:2 event=login details={"role": "customer"}
+2026-12-14 23:03:51,245 | INFO    | bank | AUDIT actor=user:2 event=comment_posted details={"comment": 1, "flagged": true}
+2026-12-14 23:03:54,657 | INFO    | bank | AUDIT actor=user:2 event=tx_requested details={"tx": "4bd7e30008b346689bd1c2017e88d10b", "type": "deposit", "amount": 5000.0}
+2026-12-14 23:03:54,776 | INFO    | bank | tx=4bd7e30008b346689bd1c2017e88d10b validated type=deposit amount=5000.00
+2026-12-14 23:03:54,806 | INFO    | bank | AUDIT actor=user:2 event=approval_required details={"tx": "4bd7e30008b346689bd1c2017e88d10b", "amount": 5000.0, "threshold": 5000.0}
+2026-12-14 23:04:03,353 | INFO    | bank | AUDIT actor=user:2 event=user_decision details={"tx": "4bd7e30008b346689bd1c2017e88d10b", "approve": true}
+2026-12-14 23:04:03,441 | INFO    | bank | AUDIT actor=user:2 event=user_confirmed details={"tx": "4bd7e30008b346689bd1c2017e88d10b"}
+2026-12-14 23:05:08,197 | INFO    | bank | AUDIT actor=user:1 event=login details={"role": "manager"}
+2026-12-14 23:05:36,907 | INFO    | bank | AUDIT actor=manager:1 event=comment_reply details={"comment": 2, "parent": 1}
+2026-12-14 23:06:04,639 | INFO    | bank | AUDIT actor=user:2 event=comment_posted details={"comment": 3, "flagged": false}
+2026-12-14 23:06:21,480 | INFO    | bank | AUDIT actor=manager:1 event=comment_reply details={"comment": 4, "parent": 3}
+2026-12-14 23:06:23,000 | INFO    | bank | AUDIT actor=manager:1 event=manager_decision details={"tx": "4bd7e30008b346689bd1c2017e88d10b", "approve": true, "note": null}
+2026-12-14 23:06:23,093 | INFO    | bank | AUDIT actor=user:2 event=tx_completed details={"tx": "4bd7e30008b346689bd1c2017e88d10b", "type": "deposit", "amount": 5000.0, "new_balance": 5000.0}
+2026-12-14 23:06:51,829 | INFO    | bank | AUDIT actor=user:2 event=logout details={}
+2026-12-14 23:07:03,845 | INFO    | bank | AUDIT actor=user:2 event=login details={"role": "customer"}
