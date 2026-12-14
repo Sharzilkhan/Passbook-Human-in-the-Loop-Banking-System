@@ -1,9 +1,19 @@
 # Passbook: FastAPI + LangGraph + SQLite, with a web frontend
 
+A small banking app where big money moves need two human approvals. Deposits and withdrawals of ₹5,000 or more wait for the **customer to confirm**, then a **manager to approve**. Built with FastAPI, LangGraph (conditional routing, interrupts, checkpointing) and SQLite.
+
+## Demo
+
+https://github.com/user-attachments/assets/00f47a09-7d9f-4ece-bffc-26ea5fef74ee
+
+| Sign in | Customer dashboard |
+|---|---|
+| ![Sign in](docs/screenshots/01-sign-in.png) | ![Customer dashboard](docs/screenshots/02-customer-dashboard.png) |
+
 ## Run
 ```bash
 pip install -r requirements.txt
-uvicorn main:app --reload          # run from this folder
+python -m uvicorn main:app --reload   # run from this folder
 ```
 - Web app: http://127.0.0.1:8000/
 - API explorer: http://127.0.0.1:8000/docs (click **Authorize** and paste your login token)
@@ -12,13 +22,14 @@ Tests (they use a temporary database, not yours):
 ```bash
 python tests/test_flow.py          # approval flow
 python tests/test_comments.py      # word blurring + question board + sign-out
+python tests/test_safety.py        # no lock hang, safe to repeat a balance update
 ```
 
 ## What you can do
 **Customer** (create an account on the sign-in page)
 - Deposit or withdraw. Under ₹5,000 it completes straight away.
 - ₹5,000 or more: the ledger shows **Confirm / Cancel request**. After you confirm, a manager must approve it. A progress line and a stamp show where it is.
-- Ask questions on the board. Offensive words are blurred for everyone.
+- Ask questions on the board. You only see your own questions and the manager's replies. Offensive words are blurred.
 
 **Manager** (seeded: `manager@bank.com` / `manager123`, change with `MANAGER_EMAIL`, `MANAGER_PASSWORD`)
 - Approve or reject confirmed requests, with an optional note.
@@ -53,7 +64,9 @@ tests/
 ```
 Created at runtime: `bank.db` (data), `checkpoints.db` (LangGraph state), `logs/bank.log`.
 
-## Approval flow (unchanged)
+**Demo only:** the manager login above is a default for local testing. Change it with the env vars before using this anywhere real.
+
+## Approval flow
 1. `POST /transactions` with `{"type": "deposit" | "withdraw", "amount": N}`
    - amount < 5000: executed automatically
    - amount >= 5000: pauses for **user confirmation**, then **manager approval**

@@ -63,13 +63,16 @@ with TestClient(app) as c:
     assert q2.status_code == 201 and q2.json()["flagged"] is True
     q2_id = q2.json()["id"]
 
-    # another customer sees blurred text and never receives the original word
+    # another customer does NOT see Asha's questions at all (privacy)
     seen = c.get("/comments", headers=H(ravi))
-    assert seen.status_code == 200
-    raw = seen.text.lower()
+    assert seen.status_code == 200 and seen.json() == []
+    assert "bullshit" not in seen.text.lower()
+    # Asha sees her own question blurred, and never receives the original word
+    own = c.get("/comments", headers=H(asha))
+    raw = own.text.lower()
     assert "bullshit" not in raw and "original" not in raw
-    flagged = [q for q in seen.json() if q["id"] == q2_id][0]
-    assert flagged["author"] == "Asha" and flagged["mine"] is False       # first name only
+    flagged = [q for q in own.json() if q["id"] == q2_id][0]
+    assert flagged["author"] == "Asha" and flagged["mine"] is True
     assert any(s["b"] for s in flagged["segments"])
 
     # the manager can read the original for moderation

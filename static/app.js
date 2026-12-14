@@ -347,7 +347,7 @@
   function paintThreads() {
     const isMgr = state.me.role === 'manager';
     if (!state.comments.length) {
-      ui.threads.replaceChildren(h('p', { class: 'empty' }, isMgr ? 'No questions yet.' : 'No questions yet. Ask the first one.'));
+      ui.threads.replaceChildren(h('p', { class: 'empty' }, isMgr ? 'No questions yet.' : 'You have not asked anything yet.'));
       return;
     }
     ui.threads.replaceChildren(...state.comments.map((q) => questionView(q, isMgr)));

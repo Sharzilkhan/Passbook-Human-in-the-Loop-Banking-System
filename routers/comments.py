@@ -46,7 +46,14 @@ def _check_rate_limit(conn, user_id: int) -> None:
 def list_comments(limit: int = 50, user=Depends(current_user)):
     limit = max(1, min(limit, 200))
     with get_conn() as conn:
-        tops = conn.execute(f"{_SELECT} WHERE c.parent_id IS NULL ORDER BY c.id DESC LIMIT ?", (limit,)).fetchall()
+        # Customers see only their own questions (with the manager's replies).
+        # The manager sees every customer's questions.
+        if user["role"] == "manager":
+            tops = conn.execute(f"{_SELECT} WHERE c.parent_id IS NULL ORDER BY c.id DESC LIMIT ?", (limit,)).fetchall()
+        else:
+            tops = conn.execute(
+                f"{_SELECT} WHERE c.parent_id IS NULL AND c.user_id=? ORDER BY c.id DESC LIMIT ?",
+                (user["id"], limit)).fetchall()
         ids = [r["id"] for r in tops]
         replies = []
         if ids:
